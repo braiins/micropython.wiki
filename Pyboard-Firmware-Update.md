@@ -70,4 +70,4 @@ Some other DFU programmer. TODO: Document.
 
 ### On Windows
 
-TODO: Document
+See this PDF document: [Micro-Python-Windows-setup.pdf](http://micropython.org/resources/Micro-Python-Windows-setup.pdf)

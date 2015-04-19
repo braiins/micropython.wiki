@@ -1,1 +1,0 @@
-Article moved and renamed [Micro Python on Mac OSX](Micro Python on Mac OSX), leaving this page in place as a temporary redirect and to retain edit history for the original article.

@@ -3,6 +3,8 @@
 # Getting Started
 - [[Learn Micropython|Learn Micropython]]
 - [micropython-lib](https://github.com/micropython/micropython-lib): ported stdlib
+- [[FAQ]]
+- [[Tips and Tricks]]
 
 ## Python Boards and MCUs
 - [pyboard documentation](http://docs.micropython.org/en/latest/)

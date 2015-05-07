@@ -116,7 +116,7 @@ At that point, you will have a functioning micropython executable, which may be 
 
 ### Mac OSX
 
-Dependencies are listed on [OSX Tips and Tricks]( https://github.com/micropython/micropython/wiki/OSX-Tips-and-Tricks)
+Dependencies are listed on [MicroPython on Mac OSX]( https://github.com/micropython/micropython/wiki/Micro-Python-on-Mac-OSX)
 
 The XCode and Command Line Developer Tools package will need to be installed before you can compile and run MicroPython:
 

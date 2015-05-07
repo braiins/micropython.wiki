@@ -3,7 +3,7 @@
 - [[Learn Micropython|Learn Micropython]]
 - [[Differences to CPython|Differences]]
 - ~~[[Examples|Examples]]  (needs cleanup and better beginner examples)~~
-- [micropython-lib](https://github.com/micropython/micropython-lib)
+- [micropython-lib](https://github.com/micropython/micropython-lib): ported core libraries
 
 ## Python Boards and MCUs
 - [The pyb module](http://docs.micropython.org/en/latest/library/pyb.html)

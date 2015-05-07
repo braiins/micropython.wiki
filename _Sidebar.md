@@ -21,7 +21,6 @@
 - **[Forum](http://forum.micropython.org/)**
 - **[[Differences to CPython|Differences]]**
 - **[[Performance|Performance]]**
-- **[[Comparison to ELua|MicroPythonVsELua]]**
 
 # Development
 - **[Code Conventions](https://github.com/micropython/micropython/blob/master/CODECONVENTIONS.md)**

@@ -10,7 +10,7 @@ Python is an easy to learn, well documented programming language. Learning pytho
 - [standard python documentation](https://docs.python.org/3.4/) -- standard python documentation, start with the [Tutorial](https://docs.python.org/3.4/)
 - [learn python the hard way](http://learnpythonthehardway.org/book/) -- a certain style of learning that works well for many people. The "learn by doing" approach.
 - Videos are a great way to learn
-    - [Google python class](https://www.youtube.com/watch?v=tKTZoB2Vjuk) -- Google does a lot of python.
+    - [Google python class](https://www.youtube.com/watch?v=tKTZoB2Vjuk)
     - *Please post more helpful **full classes** for beginners*
 
 ## Diving into micro-python

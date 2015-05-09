@@ -10,7 +10,7 @@
 
 **How fast is micropython?**
 
-> Check out the **[[Performance]]** wiki page. Generally speaking, it can run up to 10x **(? is this right ? )** faster than CPython and use far less memory.
+> Check out the **[[Performance]]** wiki page for some samples.
 
 **How many platforms are supported by micropython**
 

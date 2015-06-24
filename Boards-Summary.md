@@ -1,3 +1,9 @@
+Docs for other ports:
+
+* http://micropython.org/resources/docs/en/latest/wipy/
+* http://micropython.org/resources/docs/en/latest/esp8266/
+
+
 In addition to the pyboard the following have been identified as possibly suitable for ports.
 
 ###Others###

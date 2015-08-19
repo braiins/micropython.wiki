@@ -7,7 +7,7 @@ This is the [MicroPython](http://micropython.org/) project, which puts an implem
 This wiki is to support development of the MicroPython core code and the various ports to new hardware/systems. 
 
 ### What is MicroPython
-MicroPython is a Python interpreter (with partial native code compilation feature). It provides a subset of Python 3.4 features, implemented for embedded processors and constrained systems. Read more about the differences to CPython [[here|Differences]].
+MicroPython is a Python interpreter (with partial native code compilation feature). It provides a subset of Python 3.5 features, implemented for embedded processors and constrained systems. Read more about the differences to CPython [[here|Differences]].
 
 ### Boards
 The [Kickstarter board (Pyboard)](https://www.kickstarter.com/projects/214379695/micro-python-python-for-microcontrollers)

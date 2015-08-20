@@ -9,14 +9,23 @@ one can easily see what's supported on the board.
 
 ## The Pin class
 
-### Create & init a pin
-- id, mode are mandatory and positional (also can be named).
-- pull is optional and positional (also can be named).
-- rest of args are kwonly.
-- only "value" is required for a port to implement (initial value if given).
-- rest are optional, and a port can define them and also define others.
-
+### Create and init a pin
 `pin = Pin(id, mode, pull=Pin.PULL_NONE, *, value, drive, slew, ...)`
+- `id`, and `mode` are mandatory and positional (`mode` can kw).
+- `pull` is optional and positional (also can be named).
+- The rest of args are kwonly.
+- Only `value` is required for a port to implement (initial value if given).
+- The rest are optional, and a port can define them and also define others.
+
+Besides `Pin.IN` and `Pin.OUT`, `mode` can also take `Pin.ALT` and `Pin.ALT_OPEN_DRAIN`, but the alternate function itself cannot be configured via the Pin class, since this will be done via the other hardware classes (`UART`, `SPI`, `I2C`, etc.). However, `Pin.ALT` and `Pin.ALT_OPEN_DRAIN` exist to allow custom control of the pin settings after it has been taken by another peripheral. For example:
+
+```python
+# create and initialize UART1 with TX and RX on GP1 and GP2 respectively.
+UART(1, 9600, ['GP1', 'GP2']) 
+# enable the pull-ups on both UART1 pins
+Pin('GP1', mode=Pin.ALT, pull=Pin.PULL_UP)
+Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
+```
 
 ### Methods
 - `pin.init(...)`  re init.
@@ -28,7 +37,7 @@ one can easily see what's supported on the board.
 - `pin(value)` fast method to set the value of the pin.
 - `pin.toggle()`
 
-**Methods to get/set parameters:**
+**Getters and setters**
 - `pin.id()`  get only.
 - `pin.mode()`
 - `pin.pull()`
@@ -36,11 +45,11 @@ one can easily see what's supported on the board.
 - `pin.slew()`
 
 ### Constants
-- **for mode:** `Pin.IN`, `Pin.OUT`, `Pin.OPEN_DRAIN`
+- **for mode:** `Pin.IN`, `Pin.OUT`, `Pin.OPEN_DRAIN`, `Pin.ALT`, `Pin.ALT_OPEN_DRAIN`
 - **for pull:** `Pin.PULL_UP`, `Pin.PULL_DOWN`, `Pin.PULL_NONE`, _optional:_ `Pin.PULL_UP_STRONG`, `Pin.PULL_DOWN_WEAK`, ...
 - **for drive:** `Pin.LOW_POWER`, `Pin.MED_POWER`, `Pin.HIGH_POWER`
 - **for slew:** `Pin.FAST_RISE`, `Pin.SLOW_RISE`
 - **for interrupt (callback) mode:** `pin.INT_RISING`, `pin.INT_FALLING`, `pin.INT_RISING_FALLING`, `pin.INT_HIGH_LEVEL`, `pin.INT_LOW_LEVEL`
 
-### Pins list
-- Mandatory: `Pin.board`, optional: `Pin.cpu`
+### Attributes
+- Pins list: `Pin.board` (_mandatory_) and `Pin.cpu` (_optional_).

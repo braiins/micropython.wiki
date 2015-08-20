@@ -43,10 +43,10 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 
 **Getters and setters**
 - `pin.id()`  get only.
-- `pin.mode()`
-- `pin.pull()`
-- `pin.drive()`
-- `pin.slew()`
+- `pin.mode([mode])`
+- `pin.pull([pull])`
+- `pin.drive([drive])`
+- `pin.slew([slew])`
 
 ### Constants
 - **for mode:** `Pin.IN`, `Pin.OUT`, `Pin.OPEN_DRAIN`, `Pin.ALT`, `Pin.ALT_OPEN_DRAIN`
@@ -57,6 +57,13 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 
 ### Attributes
 - Pins list: `Pin.board` (_mandatory_) and `Pin.cpu` (_optional_).
+
+# machine module
+
+- `machine.freq([freq, ...])` get or set CPU and/or bus frequencies
+- `machine.idle([... options])` idle the CPU, may require external event to leave idle mode
+- `machine.sleep([... options])` enter sleep mode that retains RAM and continues execution when woken
+- `machine.deepsleep([... options])` enter sleep mode that may not retain RAM and may reset when woken
 
 # time module additions
 

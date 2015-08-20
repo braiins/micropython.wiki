@@ -14,7 +14,7 @@ one can easily see what's supported on the board.
 ## The Pin class
 
 ### Create and init a pin
-`pin = Pin(id, mode, pull=Pin.PULL_NONE, *, value, drive, slew, ...)`
+`pin = Pin(id, mode, pull=Pin.PULL_NONE, *, value, drive, slew, alt, ...)`
 - `id`, and `mode` are mandatory and positional (`mode` can kw).
 - `pull` is optional and positional (also can be named).
 - The rest of args are kwonly.

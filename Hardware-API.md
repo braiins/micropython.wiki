@@ -89,6 +89,11 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 - `machine.sleep([... options])` enter sleep mode that retains RAM and continues execution when woken
 - `machine.deepsleep([... options])` enter sleep mode that may not retain RAM and may reset when woken
 
+# sys module additions
+
+The sys module has uPy specific functions:
+- `sys.dup_stdio([stream_obj])` get or set duplication of global stdio, so that REPL can be redirected to UART or other (note: could allow to duplicate to multiple stream objs but that's arguably overkill and could anyway be done in Python by making a stream multiplexer)
+
 # time module additions
 
 The time module has uPy specific functions:

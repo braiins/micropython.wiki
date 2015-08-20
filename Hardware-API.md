@@ -1,6 +1,6 @@
 The aim is to make the pyb module obsolete, make all its functionality cleaner and more board-generic, and move such functionality elsewhere.  Below is the current proposal, very much a work in progress.
 
-# new hardware module
+# New hardware module
 
 The classes to control the peripherals of the board will reside in a new module called `hardware`, therefore, by doing:
 
@@ -25,7 +25,7 @@ Besides `Pin.IN` and `Pin.OUT`, `mode` can also take `Pin.ALT` and `Pin.ALT_OPEN
 
 ```python
 # create and initialize UART1 with TX and RX on GP1 and GP2 respectively.
-UART(1, 9600, ['GP1', 'GP2']) 
+UART(1, 9600, pins=['GP1', 'GP2']) 
 # enable the pull-ups on both UART1 pins
 Pin('GP1', mode=Pin.ALT, pull=Pin.PULL_UP)
 Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
@@ -60,7 +60,22 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 
 ## The UART class
 
-`uart = UART(id, baudrate, bit, parity, stop, *, pins, ...)`
+`uart = UART(id, baudrate=9600, bits=8, parity=None, stop=0, *, pins, ...)`
+
+- `pins` is a 4 or 2 item list indicating the TX, RX, RTS and CTS pins (in that order). Any of the pins can be `None` if one wants the UART to operate with limited functionality. If the `RTS` pin is given the the `RX` pin must be given as well. The same applies to `CTS`. When no pins are given (or all are `None`), then the default set of `TX` and `RX` pins is taken, and hardware flow control will be disabled. Example
+
+```python
+uart = UART(1, 9600, 8, pins=['GP1', 'GP2'])  # give tx and rx pins
+uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', 'GP6']) # give all four pins
+uart = UART(1, 9600, 8, pins=['GP1', None]) # tx only
+uart = UART(1, 9600, 8, pins=[None, 'GP2']) # rx only
+
+uart = UART(1, 9600, 8, pins=['GP1']) # raise?, allow?
+uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7']) # raise?, allow?
+uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', None]) # OK
+
+uart = UART(1, 9600, 8) # default pins for UART1 are used
+```
 
 - `uart.init(...)`
 - `uart.read([nbytes])`

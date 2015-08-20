@@ -12,6 +12,7 @@
 - **[The pyb module](http://docs.micropython.org/en/latest/library/pyb.html)**
 - **[[Boards Summary|Boards Summary]]**
 - **[[Hardware Details|Hardware Details]]**
+- **[[New hardware API|Hardware API]]**
 
 ## Micropython on Linux/Mac/Windows
 - **[[Installation|Getting Started]]**

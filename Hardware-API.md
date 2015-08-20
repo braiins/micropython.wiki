@@ -10,26 +10,26 @@ one can easily see what's supported on the board.
 ## The Pin class
 
 ### Create & init a pin
-- id, mode are mandatory and positional (also can be named)
-- pull is optional and positional (also can be named)
-- rest of args are kwonly
-- only "value" is required for a port to implement (initial value if given)
-- rest are optional, and a port can define them and also define others
+- id, mode are mandatory and positional (also can be named).
+- pull is optional and positional (also can be named).
+- rest of args are kwonly.
+- only "value" is required for a port to implement (initial value if given).
+- rest are optional, and a port can define them and also define others.
 
 `pin = Pin(id, mode, pull=Pin.PULL_NONE, *, value, drive, slew, ...)`
 
 ### Methods
-- `pin.init(...)`  re init
-- `pin.high()` set high
-- `pin.low()`  set low
-- `pin.value()` get value
-- `pin.value(x)` set value
-- `pin()`  fast method to get the value of the pin
-- `pin(value)` fast method to set the value of the pin
+- `pin.init(...)`  re init.
+- `pin.high()` set high.
+- `pin.low()`  set low.
+- `pin.value()` get value.
+- `pin.value(x)` set value.
+- `pin()` fast method to get the value of the pin.
+- `pin(value)` fast method to set the value of the pin.
 - `pin.toggle()`
 
 **Methods to get/set parameters:**
-- `pin.id()`  this one is only a getter
+- `pin.id()`  get only.
 - `pin.mode()`
 - `pin.pull()`
 - `pin.drive()`

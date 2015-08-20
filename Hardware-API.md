@@ -1,3 +1,7 @@
+The aim is to make the pyb module obsolete, make all its functionality cleaner and more board-generic, and move such functionality elsewhere.  Below is the current proposal, very much a work in progress.
+
+# new hardware module
+
 The classes to control the peripherals of the board will reside in a new module called `hardware`, therefore, by doing:
 
 ```python
@@ -53,3 +57,19 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 
 ### Attributes
 - Pins list: `Pin.board` (_mandatory_) and `Pin.cpu` (_optional_).
+
+# time module additions
+
+The time module has uPy specific functions:
+- `time.sleep_ms(ms)`
+- `time.sleep_us(us)`
+- `time.ticks_ms()`
+- `time.ticks_us()`
+- `time.ticks_cpu()`
+- `time.ticks_diff(t0, t1)`
+
+# os module additions
+
+The os module has uPy specific functions:
+- `os.mount(block_dev, mount_point, *, readonly)`
+- `os.mkfs(device or path, *, options...)`

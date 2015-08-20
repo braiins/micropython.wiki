@@ -72,6 +72,16 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 - `uart.writechar(char)`
 - `uart.sendbreak()`
 
+## The ADC class
+
+`adc = ADC(id, *, bits, ...)`
+
+- `adc.init(...)` re-init
+- `adc.readchannel(channel)` read a specific channel
+- `apin = adc(pin)` make an analog pin (will choose the correct channel for the pin)
+- `apin.read()`
+- `apin.readtimed(buf, timer)`
+
 # machine module
 
 - `machine.freq([freq, ...])` get or set CPU and/or bus frequencies

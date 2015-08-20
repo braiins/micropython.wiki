@@ -37,8 +37,7 @@ one can easily see what's supported on the board.
 
 ### Constants
 - **for mode:** `Pin.IN`, `Pin.OUT`, `Pin.OPEN_DRAIN`
-- **for pull:** `Pin.PULL_UP, `Pin.PULL_DOWN`, `Pin.PULL_NONE`
- _optional pull:_ `Pin.PULL_UP_STRONG`, `Pin.PULL_DOWN_WEAK`, ...
+- **for pull:** `Pin.PULL_UP`, `Pin.PULL_DOWN`, `Pin.PULL_NONE`, _optional:_ `Pin.PULL_UP_STRONG`, `Pin.PULL_DOWN_WEAK`, ...
 - **for drive:** `Pin.LOW_POWER`, `Pin.MED_POWER`, `Pin.HIGH_POWER`
 - **for slew:** `Pin.FAST_RISE`, `Pin.SLOW_RISE`
 - **for interrupt (callback) mode:** `pin.INT_RISING`, `pin.INT_FALLING`, `pin.INT_RISING_FALLING`, `pin.INT_HIGH_LEVEL`, `pin.INT_LOW_LEVEL`

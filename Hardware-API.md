@@ -58,6 +58,20 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 ### Attributes
 - Pins list: `Pin.board` (_mandatory_) and `Pin.cpu` (_optional_).
 
+## The UART class
+
+`uart = UART(id, baudrate, bit, parity, stop, *, pins, ...)`
+
+- `uart.init(...)`
+- `uart.read([nbytes])`
+- `uart.readinto(buf[, nbytes])`
+- `uart.readall()`
+- `uart.readline([max_size])`
+- `uart.readchar()`
+- `uart.write(buf)`
+- `uart.writechar(char)`
+- `uart.sendbreak()`
+
 # machine module
 
 - `machine.freq([freq, ...])` get or set CPU and/or bus frequencies

@@ -65,16 +65,16 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 - `pins` is a 4 or 2 item list indicating the TX, RX, RTS and CTS pins (in that order). Any of the pins can be `None` if one wants the UART to operate with limited functionality. If the `RTS` pin is given the the `RX` pin must be given as well. The same applies to `CTS`. When no pins are given (or all are `None`), then the default set of `TX` and `RX` pins is taken, and hardware flow control will be disabled. Example
 
 ```python
-uart = UART(1, 9600, 8, pins=['GP1', 'GP2'])  # give tx and rx pins
-uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', 'GP6']) # give all four pins
-uart = UART(1, 9600, 8, pins=['GP1', None]) # tx only
-uart = UART(1, 9600, 8, pins=[None, 'GP2']) # rx only
+uart = UART(1, 9600, 8, pins=['GP1', 'GP2'])  # No hardware flow control
+uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', 'GP6']) # RTS/CTS flow control
+uart = UART(1, 9600, 8, pins=['GP1', None]) # Tx only
+uart = UART(1, 9600, 8, pins=[None, 'GP2']) # Rx only
 
-uart = UART(1, 9600, 8, pins=['GP1']) # raise?, allow?
-uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7']) # raise?, allow?
-uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', None]) # OK
+uart = UART(1, 9600, 8, pins=['GP1']) # Raise 
+uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7']) # Raise
+uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', None]) # OK, only RTS flow control
 
-uart = UART(1, 9600, 8) # default pins for UART1 are used
+uart = UART(1, 9600, 8) # Default pins for UART1 are used. Flow control is disabled
 ```
 
 - `uart.init(...)`

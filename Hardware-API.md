@@ -72,9 +72,9 @@ uart = UART(1, 9600, 8, pins=[None, 'GP2']) # Rx only
 
 uart = UART(1, 9600, 8, pins=['GP1']) # Raise 
 uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7']) # Raise
-uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', None]) # OK, only RTS flow control
+uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', None]) # OK, RTS only
 
-uart = UART(1, 9600, 8) # Default pins for UART1 are used. Flow control is disabled
+uart = UART(1, 9600, 8) # Default pins are used. No flow control
 ```
 
 - `uart.init(...)`

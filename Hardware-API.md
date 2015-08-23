@@ -113,6 +113,47 @@ uart = UART(1, 9600, 8) # Default pins are used. No flow control
 - `apin.read()`
 - `apin.readtimed(buf, timer)`
 
+## The I2C class
+
+`i2c = I2C(id, mode, *, baudrate, addr)`
+
+Master mode transfers (do we need the char methods?):
+
+- `i2c.readfrom(addr, nbytes)`
+- `i2c.readfrom_into(addr, buf)`
+- `i2c.readcharfrom(addr)`
+- `i2c.writeto(addr, buf, *, stop=True)` stop is if we want to send a stop bit at the end
+- `i2c.writecharto(addr, chr, *, stop=True)`
+
+Master mode mem transfers:
+
+- `i2c.readfrom_mem(addr, memaddr, nbytes, memaddr, *, addrsize=8)`
+- `i2c.readfrom_mem_into(addr, memaddr, buf, *, addrsize=8)`
+- `i2c.readcharfrom_mem(addr, memaddr, *, addrsize=8)`
+- `i2c.writeto_mem(addr, memaddr, buf, *, addrsize=8)`
+- `i2c.writecharto_mem(addr, memaddr, chr, *, addrsize=8)`
+
+Slave mode:
+
+- `i2c.read(nbytes)`
+- `i2c.readinto(buf)`
+- `i2c.readchar()`
+- `i2c.write(buf)`
+- `i2c.writechar(chr)`
+
+## The SPI class
+
+`spi = SPI(id, mode, *, baudrate, polarity=1, phase=0, bits=8, firstbit=SPI.MSB)`
+
+Methods:
+
+- `spi.write(buf)`
+- `spi.writechar(chr)`
+- `spi.read(nbytes, *, write=0x00)`
+- `spi.readinto(buf, *, write=0x00)`
+- `spi.readchar(*, write=0x00)`
+- `spi.write_readinto(write_buf, read_buf)`
+
 # machine module
 
 - `machine.freq([freq, ...])` get or set CPU and/or bus frequencies
@@ -139,4 +180,5 @@ The time module has uPy specific functions:
 
 The os module has uPy specific functions:
 - `os.mount(block_dev, mount_point, *, readonly)`
+- `os.umount(mount_point)`
 - `os.mkfs(device or path, *, options...)`

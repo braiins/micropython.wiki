@@ -58,7 +58,7 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 - `pin.toggle()`
 
 **Getters and setters**
-- `pin.id()`  get only.
+- `pin.id()`  get only. - need to clarify what this really returns. I'm assuming a board ID.
 - `pin.mode([mode])`
 - `pin.pull([pull])`
 - `pin.drive([drive])`

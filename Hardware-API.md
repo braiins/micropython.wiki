@@ -1,5 +1,21 @@
 The aim is to make the pyb module obsolete, make all its functionality cleaner and more board-generic, and move such functionality elsewhere.  Below is the current proposal, very much a work in progress.
 
+# Design goals and priciples
+
+The main aim is to provide Python modules/functions/classes that **abstract the hardware in a Pythonic way**.
+
+The API should be Pythonic and obvious.  There should be a close mapping from functions to hardware and there should be as little magic as possible.  The API should be as consistent across peripherals (Pin, UART, I2C, ADC, etc) as possible.
+
+# Use cases
+
+These use-cases need to be written:
+
+- Basic I/O on a pin
+- PWM on a pin
+- ADC on a pin
+- Using a Timer to do a one-shot callback
+- Using a Timer to do a repeated callback
+
 # New hardware module
 
 The classes to control the peripherals of the board will reside in a new module called `hardware`, therefore, by doing:

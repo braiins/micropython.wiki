@@ -4,7 +4,7 @@ The aim is to make the pyb module obsolete, make all its functionality cleaner a
 
 The main aim is to provide Python modules/functions/classes that **abstract the hardware in a Pythonic way**.
 
-The API should be Pythonic and obvious.  There should be a close mapping from functions to hardware and there should be as little magic as possible.  The API should be as consistent across peripherals (Pin, UART, I2C, ADC, etc) as possible.
+The API should be Pythonic, obvious and relatively minimal.  There should be a close mapping from functions to hardware and there should be as little magic as possible.  The API should be as consistent across peripherals (Pin, UART, I2C, ADC, etc) as possible.  There should usually be only one way to do something.  A method name should do exactly what it says and no more (ie it shouldn't be heavily overloaded).
 
 # Use cases
 

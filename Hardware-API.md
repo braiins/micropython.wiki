@@ -8,6 +8,28 @@ The API should be Pythonic, obvious and relatively minimal.  There should be a c
 
 # Use cases
 
+Create a UART with various pin configurations:
+```python
+uart = UART(0) # reference (existing) UART(0) entity, without (re-)initialising it
+uart = UART(0, 9600) # create and initialise UART(0) using default pins, no flow control
+uart = UART(1, 9600, 8, pins=('GP1', 'GP2')) # specified pins, no hardware flow control
+uart = UART(1, 9600, 8, pins=('GP1', 'GP2', 'GP7', 'GP6')) # RTS/CTS flow control
+uart = UART(1, 9600, 8, pins=('GP1', None)) # Tx only
+uart = UART(1, 9600, 8, pins=(None, 'GP2')) # Rx only
+uart = UART(1, 9600, 8, pins=('GP1')) # raise 
+uart = UART(1, 9600, 8, pins=('GP1', 'GP2', 'GP7')) # raise
+uart = UART(1, 9600, 8, pins=('GP1', 'GP2', 'GP7', None)) # OK, RTS only
+```
+
+Create a UART and enable pull-up on the pins:
+```python
+# create and initialize UART1 with TX and RX on GP1 and GP2 respectively.
+UART(1, 9600, pins=('GP1', 'GP2')) 
+# enable the pull-ups on both UART1 pins
+Pin('GP1', mode=Pin.ALT, pull=Pin.PULL_UP)
+Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
+```
+
 These use-cases need to be written:
 
 - Basic I/O on a pin
@@ -51,15 +73,7 @@ one can easily see what's supported on the board.
 - Only `value` is required for a port to implement (initial value if given).
 - The rest are optional, and a port can define them and also define others.
 
-Besides `Pin.IN` and `Pin.OUT`, `mode` can also take `Pin.ALT` and `Pin.ALT_OPEN_DRAIN`, but the alternate function itself cannot be configured via the Pin class, since this will be done via the other hardware classes (`UART`, `SPI`, `I2C`, etc.). However, `Pin.ALT` and `Pin.ALT_OPEN_DRAIN` exist to allow custom control of the pin settings after it has been taken by another peripheral. For example:
-
-```python
-# create and initialize UART1 with TX and RX on GP1 and GP2 respectively.
-UART(1, 9600, pins=['GP1', 'GP2']) 
-# enable the pull-ups on both UART1 pins
-Pin('GP1', mode=Pin.ALT, pull=Pin.PULL_UP)
-Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
-```
+Besides `Pin.IN` and `Pin.OUT`, `mode` can also take `Pin.ALT` and `Pin.ALT_OPEN_DRAIN`, but the alternate function itself cannot be configured via the Pin class, since this will be done via the other hardware classes (`UART`, `SPI`, `I2C`, etc.). However, `Pin.ALT` and `Pin.ALT_OPEN_DRAIN` exist to allow custom control of the pin settings after it has been taken by another peripheral.
 
 ### Methods
 
@@ -92,20 +106,8 @@ Do we really need 3 ways to set the value?
 
 `uart = UART(id, baudrate=9600, bits=8, parity=None, stop=0, *, pins, ...)`
 
-- `pins` is a 4 or 2 item list indicating the TX, RX, RTS and CTS pins (in that order). Any of the pins can be `None` if one wants the UART to operate with limited functionality. If the `RTS` pin is given the the `RX` pin must be given as well. The same applies to `CTS`. When no pins are given (or all are `None`), then the default set of `TX` and `RX` pins is taken, and hardware flow control will be disabled. Example
+- `pins` is a 4 or 2 item list indicating the TX, RX, RTS and CTS pins (in that order). Any of the pins can be `None` if one wants the UART to operate with limited functionality. If the `RTS` pin is given the the `RX` pin must be given as well. The same applies to `CTS`. When no pins are given (or all are `None`), then the default set of `TX` and `RX` pins is taken, and hardware flow control will be disabled.
 
-```python
-uart = UART(1, 9600, 8, pins=['GP1', 'GP2'])  # No hardware flow control
-uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', 'GP6']) # RTS/CTS flow control
-uart = UART(1, 9600, 8, pins=['GP1', None]) # Tx only
-uart = UART(1, 9600, 8, pins=[None, 'GP2']) # Rx only
-
-uart = UART(1, 9600, 8, pins=['GP1']) # Raise 
-uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7']) # Raise
-uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', None]) # OK, RTS only
-
-uart = UART(1, 9600, 8) # Default pins are used. No flow control
-```
 
 Methods:
 

@@ -161,6 +161,19 @@ Methods:
 - `machine.sleep([... options])` enter sleep mode that retains RAM and continues execution when woken
 - `machine.deepsleep([... options])` enter sleep mode that may not retain RAM and may reset when woken
 
+### Constants
+
+- `machine.SLEEP`
+- `machine.DEEPSLEEP`
+- `machine.PWR_ON_RESET`
+- `machine.HARD_RESET`
+- `machine.SOFT_RESET`
+- `machine.WDT_RESET`
+- `machine.DEEPSLEEP_RESET`
+- `machine.NETWORK_WAKE`
+- `machine.PIN_WAKE`
+- `machine.TIMER_WAKE`
+
 # sys module additions
 
 The sys module has uPy specific functions:

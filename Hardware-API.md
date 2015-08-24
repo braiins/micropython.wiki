@@ -74,8 +74,7 @@ one can easily see what's supported on the board.
 - The rest of args are kwonly.
 - Only `value` is required for a port to implement (initial value if given).
 - The rest are optional, and a port can define them and also define others.
-
-Besides `Pin.IN` and `Pin.OUT`, `mode` can also take `Pin.ALT` and `Pin.ALT_OPEN_DRAIN`, but the alternate function itself cannot be configured via the Pin class, since this will be done via the other hardware classes (`UART`, `SPI`, `I2C`, etc.). However, `Pin.ALT` and `Pin.ALT_OPEN_DRAIN` exist to allow custom control of the pin settings after it has been taken by another peripheral.
+- `alt` specifies the alternate function, it is optional and the values it takes vary per port. Exists to allow advanced pin operations for ports that support it.
 
 ### Methods
 

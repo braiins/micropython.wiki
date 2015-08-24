@@ -48,6 +48,8 @@ Conventions are:
 
 - All periphs provide a constructor, `.init()` and `.deinit()`.
 
+- If a periph is constructed just using its id then it is not (re-)initialised.  This allows to reference existing periphs without changing them.
+
 - When connecting a periph to some pins, one uses the `pins=` keywoard in the constructor/init function.  This is a tuple/list of pins, where each pin can be an integer, string or Pin instance.
 
 In the method specs below, NOHEAP means the function cannot allocate on the heap.  For some ports this may be difficult if the function needs to return an integer value that does not fit in a small integer.  Don't know what to do about this.

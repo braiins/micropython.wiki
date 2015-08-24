@@ -163,13 +163,18 @@ Methods:
 
 ### Constants
 
+To specify from which sleep mode a callback can wake the machine:
 - `machine.SLEEP`
 - `machine.DEEPSLEEP`
+
+Reset reasons:
 - `machine.PWR_ON_RESET`
 - `machine.HARD_RESET`
 - `machine.SOFT_RESET`
 - `machine.WDT_RESET`
 - `machine.DEEPSLEEP_RESET`
+
+Wake reasons:
 - `machine.NETWORK_WAKE`
 - `machine.PIN_WAKE`
 - `machine.TIMER_WAKE`

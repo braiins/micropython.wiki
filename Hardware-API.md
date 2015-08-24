@@ -28,7 +28,7 @@ Conventions are:
 
 - When connecting a periph to some pins, one uses the `pins=` keywoard in the constructor/init function.  This is a tuple/list of pins, where each pin can be an integer, string or Pin instance.
 
-In the method specs below, NOHEAP means the function cannot allocate on the heap.
+In the method specs below, NOHEAP means the function cannot allocate on the heap.  For some ports this may be difficult if the function needs to return an integer value that does not fit in a small integer.  Don't know what to do about this.
 
 # New hardware module
 
@@ -117,22 +117,6 @@ Methods:
 - `uart.write(buf)` NOHEAP
 - `uart.sendbreak()` NOHEAP
 
-## The ADC class
-
-Need to decide on standard for return value (eg always 12-bits maximum value?).
-
-Constructor:
-
-`adc = ADC(id, *, bits, ...)`
-
-Methods:
-
-- `adc.init(...)` re-init
-- `adc.readchannel(channel)` NOHEAP; read a specific channel
-- `apin = adc(pin)` make an analog pin (will choose the correct channel for the pin)
-- `apin.read()` NOHEAP? depends what the return value is, probably should be integer
-- `apin.readtimed(buf, timer)`
-
 ## The I2C class
 
 `i2c = I2C(id, mode, *, baudrate, addr, pins)`
@@ -169,6 +153,38 @@ Methods:
 - `spi.read(nbytes, *, write=0x00)` write is the byte to output on MOSI for each byte read in
 - `spi.readinto(buf, *, write=0x00)` NOHEAP
 - `spi.write_readinto(write_buf, read_buf)` NOHEAP; write_buf and read_buf can be the same
+
+## The ADC class
+
+Need to decide on standard for return value (eg always 12-bits maximum value?).
+
+Constructor:
+
+`adc = ADC(id, *, bits, ...)`
+
+Methods:
+
+- `adc.init(...)` re-init
+- `adc.readchannel(channel)` NOHEAP; read a specific channel
+- `apin = adc(pin)` make an analog pin (will choose the correct channel for the pin)
+- `apin.read()` NOHEAP? depends what the return value is, probably should be integer
+- `apin.readtimed(buf, timer)`
+
+## The Timer class
+
+Constructor:
+
+`timer = Timer(id, *, freq, ...)`
+
+Methods:
+
+- `timer.source_freq()` NOHEAP; get the source frequency of the clock (needed?)
+- `timer.counter([counter])` NOHEAP; get/set the timer counter
+- `timer.freq([freq])` NOHEAP*; get/set frequency in Hz (may be a floating point number)
+- `timer.prescaler([prescaler])` NOHEAP; get/set the prescaler
+- `timer.period([period])` NOHEAP; get/set the period
+
+There will probably also need to be timer channels, which can be attached to pins and used for PWM etc.
 
 # machine module
 

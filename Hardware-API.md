@@ -22,7 +22,7 @@ You make objects corresponding to physical entities in the MCU (eg Pin, UART, Ti
 
 Conventions are:
 
-- Selection of a peripheral/entity is done by an id.  A port must allow to specify ids by a sequential integer starting at 0 and going to MAX (MAX is a constant defined in the periph class).  Ports can optionally allow to specify periphs by a string (this allows to write portable code across boards that provide similar periphs).
+- Selection of a peripheral/entity is done by an id.  A port must allow to specify ids by a sequential integer starting at 0 and going to MAX (MAX is a constant defined in the periph class).  Ports can optionally allow to specify periphs by a string (this allows to write portable code across boards that provide similar periphs, specify by MCU name, etc).
 
 - All periphs provide a constructor, `.init()` and `.deinit()`.
 
@@ -135,7 +135,9 @@ Methods:
 
 ## The I2C class
 
-`i2c = I2C(id, mode, *, baudrate, addr)`
+`i2c = I2C(id, mode, *, baudrate, addr, pins)`
+
+`pins` is a tuple/list of SDA,SCL pins in that order (or should it be SCL,SDA to be consistent with the clock first for SPI?).
 
 Master mode transfers (do we need the char methods?):
 
@@ -157,7 +159,9 @@ Slave mode:
 
 ## The SPI class
 
-`spi = SPI(id, mode, *, baudrate, polarity=1, phase=0, bits=8, firstbit=SPI.MSB)`
+`spi = SPI(id, mode, *, baudrate, polarity=1, phase=0, bits=8, firstbit=SPI.MSB, pins)`
+
+`pins` is a tuple/list of SCK,MOSI,MISO pins in that order.  Optionally the list can also have NSS at the end.
 
 Methods:
 

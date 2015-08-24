@@ -16,6 +16,20 @@ These use-cases need to be written:
 - Using a Timer to do a one-shot callback
 - Using a Timer to do a repeated callback
 
+# General conventions of the API
+
+You make objects corresponding to physical entities in the MCU (eg Pin, UART, Timer).  Some entities like UART can be connected to Pin's.
+
+Conventions are:
+
+- Selection of a peripheral/entity is done by an id.  A port must allow to specify ids by a sequential integer starting at 0 and going to MAX (MAX is a constant defined in the periph class).  Ports can optionally allow to specify periphs by a string (this allows to write portable code across boards that provide similar periphs).
+
+- All periphs provide a constructor, `.init()` and `.deinit()`.
+
+- When connecting a periph to some pins, one uses the `pins=` keywoard in the constructor/init function.  This is a tuple/list of pins, where each pin can be an integer, string or Pin instance.
+
+In the method specs below, NOHEAP means the function cannot allocate on the heap.
+
 # New hardware module
 
 The classes to control the peripherals of the board will reside in a new module called `hardware`, therefore, by doing:
@@ -48,21 +62,24 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 ```
 
 ### Methods
+
+Do we really need 3 ways to set the value?
+
 - `pin.init(...)`  re init.
-- `pin.high()` set high.
-- `pin.low()`  set low.
-- `pin.value()` get value.
-- `pin.value(x)` set value.
-- `pin()` fast method to get the value of the pin.
-- `pin(value)` fast method to set the value of the pin.
-- `pin.toggle()`
+- `pin.high()` NOHEAP; set high.
+- `pin.low()`  NOHEAP; set low.
+- `pin.value()` NOHEAP; get value.
+- `pin.value(x)` NOHEAP; set value.
+- `pin()` NOHEAP; fast method to get the value of the pin.
+- `pin(value)` NOHEAP; fast method to set the value of the pin.
+- `pin.toggle()` NOHEAP
 
 **Getters and setters**
-- `pin.id()`  get only. - need to clarify what this really returns. I'm assuming a board ID.
-- `pin.mode([mode])`
-- `pin.pull([pull])`
-- `pin.drive([drive])`
-- `pin.slew([slew])`
+- `pin.id()` NOHEAP; get only. - need to clarify what this really returns. I'm assuming a board ID.
+- `pin.mode([mode])` NOHEAP
+- `pin.pull([pull])` NOHEAP
+- `pin.drive([drive])` NOHEAP
+- `pin.slew([slew])` NOHEAP
 
 ### Constants
 - **for mode:** `Pin.IN`, `Pin.OUT`, `Pin.OPEN_DRAIN`, `Pin.ALT`, `Pin.ALT_OPEN_DRAIN`
@@ -70,9 +87,6 @@ Pin('GP2', mode=Pin.ALT, pull=Pin.PULL_UP)
 - **for drive:** `Pin.LOW_POWER`, `Pin.MED_POWER`, `Pin.HIGH_POWER`
 - **for slew:** `Pin.FAST_RISE`, `Pin.SLOW_RISE`
 - **for interrupt (callback) mode:** `pin.INT_RISING`, `pin.INT_FALLING`, `pin.INT_RISING_FALLING`, `pin.INT_HIGH_LEVEL`, `pin.INT_LOW_LEVEL`
-
-### Attributes
-- Pins list: `Pin.board` (_mandatory_) and `Pin.cpu` (_optional_).
 
 ## The UART class
 
@@ -93,24 +107,30 @@ uart = UART(1, 9600, 8, pins=['GP1', 'GP2', 'GP7', None]) # OK, RTS only
 uart = UART(1, 9600, 8) # Default pins are used. No flow control
 ```
 
+Methods:
+
 - `uart.init(...)`
 - `uart.read([nbytes])`
-- `uart.readinto(buf[, nbytes])`
+- `uart.readinto(buf[, nbytes])` NOHEAP
 - `uart.readall()`
 - `uart.readline([max_size])`
-- `uart.readchar()`
-- `uart.write(buf)`
-- `uart.writechar(char)`
-- `uart.sendbreak()`
+- `uart.write(buf)` NOHEAP
+- `uart.sendbreak()` NOHEAP
 
 ## The ADC class
 
+Need to decide on standard for return value (eg always 12-bits maximum value?).
+
+Constructor:
+
 `adc = ADC(id, *, bits, ...)`
 
+Methods:
+
 - `adc.init(...)` re-init
-- `adc.readchannel(channel)` read a specific channel
+- `adc.readchannel(channel)` NOHEAP; read a specific channel
 - `apin = adc(pin)` make an analog pin (will choose the correct channel for the pin)
-- `apin.read()`
+- `apin.read()` NOHEAP? depends what the return value is, probably should be integer
 - `apin.readtimed(buf, timer)`
 
 ## The I2C class
@@ -120,26 +140,20 @@ uart = UART(1, 9600, 8) # Default pins are used. No flow control
 Master mode transfers (do we need the char methods?):
 
 - `i2c.readfrom(addr, nbytes)`
-- `i2c.readfrom_into(addr, buf)`
-- `i2c.readcharfrom(addr)`
-- `i2c.writeto(addr, buf, *, stop=True)` stop is if we want to send a stop bit at the end
-- `i2c.writecharto(addr, chr, *, stop=True)`
+- `i2c.readfrom_into(addr, buf)` NOHEAP
+- `i2c.writeto(addr, buf, *, stop=True)` NOHEAP; stop is if we want to send a stop bit at the end
 
 Master mode mem transfers:
 
 - `i2c.readfrom_mem(addr, memaddr, nbytes, memaddr, *, addrsize=8)`
-- `i2c.readfrom_mem_into(addr, memaddr, buf, *, addrsize=8)`
-- `i2c.readcharfrom_mem(addr, memaddr, *, addrsize=8)`
-- `i2c.writeto_mem(addr, memaddr, buf, *, addrsize=8)`
-- `i2c.writecharto_mem(addr, memaddr, chr, *, addrsize=8)`
+- `i2c.readfrom_mem_into(addr, memaddr, buf, *, addrsize=8)` NOHEAP
+- `i2c.writeto_mem(addr, memaddr, buf, *, addrsize=8)` NOHEAP
 
 Slave mode:
 
 - `i2c.read(nbytes)`
-- `i2c.readinto(buf)`
-- `i2c.readchar()`
-- `i2c.write(buf)`
-- `i2c.writechar(chr)`
+- `i2c.readinto(buf)` NOHEAP
+- `i2c.write(buf)` NOHEAP
 
 ## The SPI class
 
@@ -147,19 +161,17 @@ Slave mode:
 
 Methods:
 
-- `spi.write(buf)`
-- `spi.writechar(chr)`
-- `spi.read(nbytes, *, write=0x00)`
-- `spi.readinto(buf, *, write=0x00)`
-- `spi.readchar(*, write=0x00)`
-- `spi.write_readinto(write_buf, read_buf)`
+- `spi.write(buf)` NOHEAP
+- `spi.read(nbytes, *, write=0x00)` write is the byte to output on MOSI for each byte read in
+- `spi.readinto(buf, *, write=0x00)` NOHEAP
+- `spi.write_readinto(write_buf, read_buf)` NOHEAP; write_buf and read_buf can be the same
 
 # machine module
 
-- `machine.freq([freq, ...])` get or set CPU and/or bus frequencies
-- `machine.idle([... options])` idle the CPU, may require external event to leave idle mode
-- `machine.sleep([... options])` enter sleep mode that retains RAM and continues execution when woken
-- `machine.deepsleep([... options])` enter sleep mode that may not retain RAM and may reset when woken
+- `machine.freq([freq, ...])` NOHEAP; get or set CPU and/or bus frequencies
+- `machine.idle([... options])` NOHEAP; idle the CPU, may require external event to leave idle mode
+- `machine.sleep([... options])` NOHEAP; enter sleep mode that retains RAM and continues execution when woken
+- `machine.deepsleep([... options])` NOHEAP; enter sleep mode that may not retain RAM and may reset when woken
 
 ### Constants
 
@@ -187,12 +199,12 @@ The sys module has uPy specific functions:
 # time module additions
 
 The time module has uPy specific functions:
-- `time.sleep_ms(ms)`
-- `time.sleep_us(us)`
-- `time.ticks_ms()`
-- `time.ticks_us()`
-- `time.ticks_cpu()`
-- `time.ticks_diff(t0, t1)`
+- `time.sleep_ms(ms)` NOHEAP
+- `time.sleep_us(us)` NOHEAP
+- `time.ticks_ms()` NOHEAP
+- `time.ticks_us()` NOHEAP
+- `time.ticks_cpu()` NOHEAP
+- `time.ticks_diff(t0, t1)` NOHEAP
 
 # os module additions
 

@@ -203,7 +203,7 @@ To specify from which sleep mode a callback can wake the machine:
 - `machine.SLEEP`
 - `machine.DEEPSLEEP`
 
-Reset reasons:
+Reset causes:
 - `machine.PWR_ON_RESET`
 - `machine.HARD_RESET`
 - `machine.SOFT_RESET`

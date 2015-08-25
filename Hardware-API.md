@@ -65,6 +65,10 @@ dir(hardware)
 
 one can easily see what's supported on the board.
 
+## Callbacks / interrupts
+
+Need to work this one out.  Would be good to abstract each IRQ as an object that can be enabled, disabled, get/set callback, and get/set priority.
+
 ## The Pin class
 
 ### Create and init a pin

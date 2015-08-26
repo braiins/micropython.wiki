@@ -167,7 +167,7 @@ Methods:
 
 `pins` is a tuple/list of SDA,SCL pins in that order (or should it be SCL,SDA to be consistent with the clock first for SPI?).
 
-Master mode transfers (do we need the char methods?):
+Master mode transfers:
 
 - `i2c.readfrom(addr, nbytes)`
 - `i2c.readfrom_into(addr, buf)` NOHEAP
@@ -178,6 +178,8 @@ Master mode mem transfers:
 - `i2c.readfrom_mem(addr, memaddr, nbytes, memaddr, *, addrsize=8)`
 - `i2c.readfrom_mem_into(addr, memaddr, buf, *, addrsize=8)` NOHEAP
 - `i2c.writeto_mem(addr, memaddr, buf, *, addrsize=8)` NOHEAP
+
+For master transfers we don't use read/write names because the type signature here is different to standard read/write (here we need to specify the address of the target slave).  Other option would be to provide `i2c.set_addr(addr)` to set the slave address and then we can simply use standard read/readinto/write methods.  But that introduces state into the I2C master (being the slave address) and really turns it into an endpoint, which is a higher level concept than simply providing basic methods to read/write on the I2C bus.  An endpoint wrapper can very easily be written in Python.
 
 Slave mode:
 

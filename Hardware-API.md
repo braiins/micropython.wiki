@@ -69,6 +69,43 @@ one can easily see what's supported on the board.
 
 Need to work this one out.  Would be good to abstract each IRQ as an object that can be enabled, disabled, get/set callback, and get/set priority.
 
+My proposal (**danicampora**):
+
+Peripherals that support callbacks provide the `callback` method which returns a callback object.
+
+```python
+peripheral.callback(*, trigger=None, priority=1, handler=None, arg=None, wake=None)
+```
+
+- All arguments are keyworkd only, to be able to adapt to the different nature of each peripheral.
+- `trigger` is what causes the interrupt, for instance a `Pin` object accepts `Pin.INT_RISING`, `Pin.INT_FALLING`, etc. Question.., should we allow to OR values here like `trigger=Pin.INT_RISING | Pin.INT_FALLING` or should we have another constant named `Pin.INT_RISING_FALLING`  for this? Maybe we can find a better name for this argument, something like `event` might be appropriate as well.
+- `priority` it's just a number from 1 to N (should each port define it's own N?). The higher the number, the more priority it gets.
+- `handler` is the function that gets called when the interrupt is fired.
+- `arg` is the argument to be passed to the callback handler. Might be any kind of object.
+- `wake` specifies if the callback can wake the device from any of the sleep modes, e.g. `machine.SLEEP` or `machine.DEEPSLEEP`. Question again..., should we encourage to use ORed values here?
+
+Calling the callback method with no arguments simply returns the existing object (or creates it for the first time) without re-configuring it, just as with any other constructor.
+
+The created `callback` object supports the following methods:
+
+- `callback.init()` configure the callback. Same as constructor. If called with no arguments simply re-enables the callback with the previous configuration ??
+- `callback.deinit()` disable the callback.
+- `callback()` manually trigger the callback. Is this really useful?
+
+Signature of a callback handler:
+
+```python
+def my_handler(arg):
+    ...
+```
+
+Since a callback might have more than one trigger (or events that fire it), it's useful to check within the handler, the reason. For this the peripheral should provide a method to query and another to clear such events. These methods can also be useful when working **without** interrupts.
+
+- `peripheral.get_events()` # An ORed value of all the active events?
+- `peripheral.clear_events()`
+
+Of course, we need to choose a naming scheme (events, triggers or whatever) and stick to it.
+
 ## The Pin class
 
 ### Create and init a pin

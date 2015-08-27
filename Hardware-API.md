@@ -228,6 +228,20 @@ Methods:
 
 There will probably also need to be timer channels, which can be attached to pins and used for PWM etc.
 
+## The RTC (Real Time Clock) class
+
+Constructor:
+
+`rtc = RTC(id, [time_ms])` create an RTC instance and optionally set the current time. `time_ms` is an integer which represents the current time in milliseconds since Jan 1, 2000.
+
+Methods:
+
+- `rtc.init(time_ms)` re-init
+- `rtc.time()` returns the current time in milliseconds, since Jan 1, 2000.
+- `rtc.alarm([time_ms])` gets or sets the RTC alarm. If the alarm has already expired the returned value will be 0.
+- `rtc.calibration([cal_value])` get or set the RTC calibration value. Might not be supported by all platforms.
+- `rtc.callback(*, handler, priority, wake)` calls the handler function once the alarm expires. See callback section for details.
+
 # machine module
 
 - `machine.freq([freq, ...])` NOHEAP; get or set CPU and/or bus frequencies
@@ -267,6 +281,7 @@ The time module has uPy specific functions:
 - `time.ticks_us()` NOHEAP
 - `time.ticks_cpu()` NOHEAP
 - `time.ticks_diff(t0, t1)` NOHEAP
+- `time.attach_rtc(rtc_obj)` attach a RTC clock object to use as the time reference for `time.time()` and `time.localtime()`, or should we do this from the RTC class instead ??
 
 # os module additions
 

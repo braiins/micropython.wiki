@@ -198,7 +198,7 @@ Methods:
 
 ## The ADC class
 
-Need to decide on standard for return value (eg always 12-bits maximum value?).
+Need to decide on standard for return value (eg always 12-bits maximum value?). See discussion in https://github.com/micropython/micropython/pull/1130 for suggestion to always use 14- or 30-bit value (maximum MicroPython unsigned value which fits into 16- or 32-bit machine word).
 
 Constructor:
 

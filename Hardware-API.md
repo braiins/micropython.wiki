@@ -242,6 +242,18 @@ Methods:
 - `rtc.calibration([cal_value])` get or set the RTC calibration value. Might not be supported by all platforms.
 - `rtc.callback(*, handler, priority, wake)` calls the handler function once the alarm expires. See callback section for details.
 
+## The WDT class
+
+Constructor:
+
+`wdt = WDT([timeout])` instantiate and optionally enable the WDT with the specified timeout.
+
+Methods:
+
+- `wdt.init(...)` re-init (on some platforms re-initializing the WDT might not be allowed, for security reasons).
+- `wdt.kick()` kick the watchdog.
+- `wdt.deinit()` disable the WDT (again, might not be possible on some platforms, raise `OSError` in that case).
+
 # machine module
 
 - `machine.freq([freq, ...])` NOHEAP; get or set CPU and/or bus frequencies

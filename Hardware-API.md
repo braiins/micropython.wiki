@@ -98,7 +98,7 @@ def my_handler(obj_that_triggers_the_callback):
     ...
 ```
 
-A callback handler always receives the object that generated the interrupt as the first parameter. Since a callback might have more than one trigger (or events that fire it), it's useful to check within the handler, the reason. For this the peripheral should provide a method to query and clear event flags in one atomic operation.
+A callback handler receives as only argument, the object that generated the interrupt. Since a callback might have more than one trigger (or events that fire it), it's useful to check within the handler, the reason. For this the peripheral should provide a method to query and clear event flags in one atomic operation.
 
 - `peripheral.get_and_clear_flags()` # Return the ORed value of the active event flags
 

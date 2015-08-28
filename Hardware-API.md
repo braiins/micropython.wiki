@@ -252,7 +252,7 @@ Methods:
 
 Constructor:
 
-`wdt = WDT([timeout])` instantiate and optionally enable the WDT with the specified timeout.
+`wdt = WDT(id, [timeout])` instantiate and optionally enable the WDT with the specified timeout.
 
 Methods:
 

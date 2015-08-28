@@ -240,7 +240,7 @@ Methods:
 
 - `rtc.init(time_ms)` re-init
 - `rtc.time()` returns the current time in milliseconds, since Jan 1, 2000.
-- `rtc.alarm(alarm_id, [time_ms or time_tuple], *, mode=RTC.ONE_SHOT)` gets or sets the RTC alarm. If the alarm has already expired the returned value will be 0. An alarm can be set both via passing an integer with the number of milliseconds or a time_tuple with a future time. If the time_tuple contains a past time, the alarm will expire immediately and also triggering any enabled IRQ. The same applies when passing a 0 or negative millisecond value.
+- `rtc.alarm(alarm_id, [time_ms or time_tuple], *, mode=RTC.ONE_SHOT)` gets or sets the RTC alarm. If the alarm has already expired the returned value will be 0. An alarm can be set both via passing an integer with the number of milliseconds or a time_tuple with a future time. If the time_tuple contains a past time, the alarm will expire immediately and also triggering any enabled IRQ. The same applies when passing a 0 or negative `time_ms` value.
     - `mode` can be either RTC.ONE_SHOT or RTC.PERIODIC (raises if combined with a time tuple).
 - `rtc.calibration([cal_value])` get or set the RTC calibration value. Might not be supported by all platforms.
 - `rtc.callback(*, handler, priority, wake)` calls the handler function once the alarm expires. See the IRQ section for details.

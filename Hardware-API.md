@@ -87,21 +87,27 @@ Calling the callback method with no arguments simply returns the existing object
 
 The created `callback` object supports the following methods:
 
-- `callback.init()` configure the callback. Same as constructor. If called with no arguments simply re-enables the callback with the previous configuration ??
+- `callback.init()` configure the callback. Same as constructor. If called with no arguments simply re-enables the callback with the previous configuration.
 - `callback.deinit()` disable the callback.
-- `callback()` manually trigger the callback. Is this really useful?
+- `callback()` manually trigger the callback.
+- `callback.get_and_clear_flags()` gets and clears the active event flags (sames as trigger sources in the constructor).
 
-Signature of a callback handler:
+Signature of a callback handler: `def my_handler(owner_of_the_callback)`
+
+Example:
 
 ```python
-def my_handler(obj_that_triggers_the_callback):
-    ...
+def pin_handler(pin):
+    print('Interrupt from pin {}'.format(pin.id()))
+    flags = pin.callback().get_and_clear_flags()
+    if flags & Pin.INT_RISING:
+        # handle rising edge
+    else:
+        # handle falling edge
+    # disable the interrupt
+    pin.callback().deinit()
 ```
-
-A callback handler receives as only argument, the object that generated the interrupt. Since a callback might have more than one trigger (or events that fire it), it's useful to check within the handler, the reason. For this the peripheral should provide a method to query and clear event flags in one atomic operation.
-
-- `peripheral.get_and_clear_flags()` # Return the ORed value of the active event flags
-
+ 
 ## The Pin class
 
 ### Create and init a pin

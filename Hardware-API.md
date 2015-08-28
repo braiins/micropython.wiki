@@ -65,47 +65,43 @@ dir(hardware)
 
 one can easily see what's supported on the board.
 
-## Callbacks / interrupts
+## IRQs
 
-Need to work this one out.  Would be good to abstract each IRQ as an object that can be enabled, disabled, get/set callback, and get/set priority.
-
-My proposal (**danicampora**):
-
-Peripherals that support callbacks provide the `callback` method which returns a callback object.
+Peripherals that support interrupts provide the `irq` method which returns an irq object.
 
 ```python
-peripheral.callback(*, trigger=None, priority=1, handler=None, wake=None)
+peripheral.irq(*, trigger=None, priority=1, handler=None, wake=None)
 ```
 
 - All arguments are keyworkd only, to be able to adapt to the different nature of each peripheral.
 - `trigger` is what causes the interrupt, for instance a `Pin` object accepts `Pin.INT_RISING`, `Pin.INT_FALLING`, etc. Trigger sources can also be ORed together, like `Pin.INT_RISING | Pin.INT_FALLING`.
 - `priority` it's just a number from 1 to N (should each port define it's own N?). The higher the number, the more priority it gets.
 - `handler` is the function that gets called when the interrupt is fired.
-- `wake` specifies if the callback can wake the device from any of the sleep modes, e.g. `machine.SLEEP` or `machine.DEEPSLEEP`, and they can also be ORed together.
+- `wake` specifies if the irq can wake the device from any of the sleep modes, e.g. `machine.SLEEP` or `machine.DEEPSLEEP`, and they can also be ORed together.
 
-Calling the callback method with no arguments simply returns the existing object (or creates it for the first time) without re-configuring it, just as with any other constructor.
+Calling the irq method with no arguments simply returns the existing object (or creates it for the first time) without re-configuring it, just as with any other constructor.
 
-The created `callback` object supports the following methods:
+The created `irq` object supports the following methods:
 
-- `callback.init()` configure the callback. Same as constructor. If called with no arguments simply re-enables the callback with the previous configuration.
-- `callback.deinit()` disable the callback.
-- `callback()` manually trigger the callback.
-- `callback.get_and_clear_flags()` gets and clears the active event flags (sames as trigger sources in the constructor).
+- `irq.init()` configure the `irq`. Same as constructor. If called with no arguments simply re-enables the irq with the previous configuration.
+- `irq.deinit()` disable the callback.
+- `irq()` manually call the irq handler.
+- `irq.flags()` get the triggers that caused the current irq. Only returns useful values when called inside the irq handler. The flags are cleared automatically when leaving the handler, therefore, this method always returns 0 when called outside.
 
-Signature of a callback handler: `def my_handler(owner_of_the_callback)`
+Signature of an irq handler: `def my_handler(peripheral)`
 
 Example:
 
 ```python
 def pin_handler(pin):
     print('Interrupt from pin {}'.format(pin.id()))
-    flags = pin.callback().get_and_clear_flags()
+    flags = pin.irq().flags()
     if flags & Pin.INT_RISING:
         # handle rising edge
     else:
         # handle falling edge
     # disable the interrupt
-    pin.callback().deinit()
+    pin.irq().deinit()
 ```
  
 ## The Pin class

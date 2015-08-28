@@ -67,14 +67,14 @@ one can easily see what's supported on the board.
 
 ## IRQs
 
-Peripherals that support interrupts provide the `irq` method which returns an irq object.
+An interrupt request (IRQ) is an asynchronous and pre-emptive action triggered by a peripheral.  Peripherals that support interrupts provide the `irq` method which returns an irq object.  This can be used to execute a function when an IRQ is triggered, or wake up the device, or both.
 
 ```python
 peripheral.irq(*, trigger=None, priority=1, handler=None, wake=None)
 ```
 
 - All arguments are keyworkd only, to be able to adapt to the different nature of each peripheral.
-- `trigger` is what causes the interrupt, for instance a `Pin` object accepts `Pin.INT_RISING`, `Pin.INT_FALLING`, etc. Trigger sources can also be ORed together, like `Pin.INT_RISING | Pin.INT_FALLING`.
+- `trigger` is what causes the interrupt, for instance a `Pin` object accepts `Pin.IRQ_RISING`, `Pin.IRQ_FALLING`, etc. Trigger sources can also be ORed together, like `Pin.IRQ_RISING | Pin.IRQ_FALLING`.
 - `priority` it's just a number from 1 to N (should each port define it's own N?). The higher the number, the more priority it gets.
 - `handler` is the function that gets called when the interrupt is fired.
 - `wake` specifies if the irq can wake the device from any of the sleep modes, e.g. `machine.SLEEP` or `machine.DEEPSLEEP`, and they can also be ORed together.
@@ -96,7 +96,7 @@ Example:
 def pin_handler(pin):
     print('Interrupt from pin {}'.format(pin.id()))
     flags = pin.irq().flags()
-    if flags & Pin.INT_RISING:
+    if flags & Pin.IRQ_RISING:
         # handle rising edge
     else:
         # handle falling edge

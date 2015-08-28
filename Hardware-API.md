@@ -309,3 +309,7 @@ The os module has uPy specific functions:
 - `os.mount(block_dev, mount_point, *, readonly)`
 - `os.umount(mount_point)`
 - `os.mkfs(device or path, *, options...)`
+
+# micropython module
+
+- `micropython.main(path)` set the location of the main script.

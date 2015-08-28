@@ -259,10 +259,15 @@ Methods:
 
 # machine module
 
+- `machine.reset()` perform a hard reset (same as pressing the reset switch on the board)
+- `machine.enable_irq()` enable the interrupts
+- `machine.disable_irq()` disable the interrupts
 - `machine.freq([freq, ...])` NOHEAP; get or set CPU and/or bus frequencies
 - `machine.idle([... options])` NOHEAP; idle the CPU, may require external event to leave idle mode
 - `machine.sleep([... options])` NOHEAP; enter sleep mode that retains RAM and continues execution when woken
 - `machine.deepsleep([... options])` NOHEAP; enter sleep mode that may not retain RAM and may reset when woken
+- `machine.reset_cause()` get the reset cause
+- `machine.wake_reason()` get the wake reason, might return `None` if now sleep-wake cycle has occurred ??
 
 ### Constants
 
@@ -277,7 +282,7 @@ Reset causes:
 - `machine.WDT_RESET`
 - `machine.DEEPSLEEP_RESET`
 
-Wake reasons:
+Wake reason:
 - `machine.NETWORK_WAKE`
 - `machine.PIN_WAKE`
 - `machine.TIMER_WAKE`

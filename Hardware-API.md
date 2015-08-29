@@ -301,7 +301,7 @@ The time module has uPy specific functions:
 - `time.ticks_us()` NOHEAP
 - `time.ticks_cpu()` NOHEAP
 - `time.ticks_diff(t0, t1)` NOHEAP
-- `time.attach_rtc(rtc_obj)` attach a RTC clock object to use as the time reference for `time.time()` and `time.localtime()`, or should we do this from the RTC class instead ??
+- `time.source(rtc_or_timer_obj)` attach a RTC to use as the time reference for `time.time()` and `time.localtime()`.
 
 # os module additions
 

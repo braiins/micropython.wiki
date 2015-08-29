@@ -79,12 +79,13 @@ peripheral.irq(*, trigger=None, priority=1, handler=None, wake=None)
 - `handler` is the function that gets called when the interrupt is fired.
 - `wake` specifies if the irq can wake the device from any of the sleep modes, e.g. `machine.SLEEP` or `machine.DEEPSLEEP`, and they can also be ORed together.
 
-Calling the irq method with no arguments simply returns the existing object (or creates it for the first time) without re-configuring it, just as with any other constructor.
+The `irq` is always enabled when created. Calling the irq method with no arguments simply returns the existing object (or creates it for the first time) without re-configuring it, just as with any other constructor.
 
 The created `irq` object supports the following methods:
 
-- `irq.init()` configure the `irq`. Same as constructor. If called with no arguments simply re-enables the irq with the previous configuration.
-- `irq.deinit()` disable the callback.
+- `irq.init()` re-init. The interrupt will be automatically enabled.
+- `irq.enable()` enable the interrupt.
+- `irq.disable()` disable the interrupt.
 - `irq()` manually call the irq handler.
 - `irq.flags()` get the triggers that caused the current irq. Only returns useful values when called inside the irq handler. The flags are cleared automatically when leaving the handler, therefore, this method always returns 0 when called outside.
 

@@ -1,10 +1,12 @@
-The aim is to make the pyb module obsolete, make all its functionality cleaner and more board-generic, and move such functionality elsewhere.  Below is the current proposal, very much a work in progress.
+This is the current proposal for a new hardware API.  It is a work in progress.
 
 # Design goals and priciples
 
 The main aim is to provide Python modules/functions/classes that **abstract the hardware in a Pythonic way**.
 
 The API should be Pythonic, obvious and relatively minimal.  There should be a close mapping from functions to hardware and there should be as little magic as possible.  The API should be as consistent across peripherals (Pin, UART, I2C, ADC, etc) as possible.  There should usually be only one way to do something.  A method name should do exactly what it says and no more (ie it shouldn't be heavily overloaded).
+
+The existing pyb module already provides such abstraction but it is not as clean or consistent or general as it could be.  The new hardware API will co-exist alongside the pyb module (only for stmhal port, eg pyboard) so that existing scripts still run.  The pyb module will eventually be deprecated, but only after all functionality finds another home (which may be some time).
 
 # Use cases
 

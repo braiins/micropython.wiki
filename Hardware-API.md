@@ -143,7 +143,7 @@ Do we really need 3 ways to set the value?
 - **for pull:** `Pin.PULL_UP`, `Pin.PULL_DOWN`, `Pin.PULL_NONE`, _optional:_ `Pin.PULL_UP_STRONG`, `Pin.PULL_DOWN_WEAK`, ...
 - **for drive:** `Pin.LOW_POWER`, `Pin.MED_POWER`, `Pin.HIGH_POWER`
 - **for slew:** `Pin.FAST_RISE`, `Pin.SLOW_RISE`
-- **for interrupt (callback) mode:** `pin.INT_RISING`, `pin.INT_FALLING`, `pin.INT_RISING_FALLING`, `pin.INT_HIGH_LEVEL`, `pin.INT_LOW_LEVEL`
+- **IRQ triggers:** `pin.IRQ_RISING`, `pin.IRQ_FALLING`, `pin.IRQ_HIGH_LEVEL`, `pin.IRQ_LOW_LEVEL`
 
 ## The UART class
 

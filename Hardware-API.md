@@ -256,7 +256,7 @@ Constructor:
 Methods:
 
 - `wdt.init(...)` re-init (on some platforms re-initializing the WDT might not be allowed, for security reasons).
-- `wdt.kick()` kick the watchdog.
+- `wdt.feed()` feed the watchdog.
 - `wdt.deinit()` disable the WDT (again, might not be possible on some platforms, raise `OSError` in that case).
 
 # machine module

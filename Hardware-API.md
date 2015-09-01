@@ -48,13 +48,17 @@ Conventions are:
 
 - Selection of a peripheral/entity is done by an id.  A port must allow to specify ids by a sequential integer starting at 0 and going to MAX (MAX is a constant defined in the periph class).  Ports can optionally allow to specify periphs by a string (this allows to write portable code across boards that provide similar periphs, specify by MCU name, etc).
 
-- All periphs provide a constructor, `.init()` and `.deinit()`.
+- All periphs provide a constructor, `.init()` and `.deinit()`. The `Pin` and the `IRQ` class are the exception here, `Pin` doesn't provide `.deinit()` because a single pin cannot be completely de-initalized, and also because of the dynamic nature of pins which can be used as GPIO and also by other peripherals.
 
 - If a periph is constructed just using its id then it is not (re-)initialised.  This allows to reference existing periphs without changing them.
 
-- When connecting a periph to some pins, one uses the `pins=` keywoard in the constructor/init function.  This is a tuple/list of pins, where each pin can be an integer, string or Pin instance.
+- When trying to construct a peripheral that is already in use, an `OSError` with `EBUSY` code must be raised. A peripheral must be deinit before it can be constructed again. `Pins` and `IRQs` are the exception here because they don't support the `.deinit()` method.
 
-In the method specs below, NOHEAP means the function cannot allocate on the heap.  For some ports this may be difficult if the function needs to return an integer value that does not fit in a small integer.  Don't know what to do about this.
+- If a peripheral is in the non-initialized state, any operation on it except for `.init()` shall raise `OSError` with `EBUSY` code.
+
+- When connecting a periph to some pins, one uses the `pins=` keyword in the constructor/init function.  This is a tuple/list of pins, where each pin can be an integer, string or `Pin` instance.
+
+In the method specs below, *NOHEAP* means the function cannot allocate on the heap.  For some ports this may be difficult if the function needs to return an integer value that does not fit in a small integer.  Don't know what to do about this.
 
 # New hardware module
 

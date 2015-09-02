@@ -205,6 +205,60 @@ Methods:
 - `spi.readinto(buf, *, write=0x00)` NOHEAP
 - `spi.write_readinto(write_buf, read_buf)` NOHEAP; write_buf and read_buf can be the same
 
+## The I2S class
+
+**Note that I2S has not yet officially supported by any existing
+  MicroPython port; support for stmhal (pyboard) is currently under
+  development by @blmorris.
+  The proposed API for I2S is based on the new model for SPI, with
+  certain modifications based on the I2S development discussions on
+  GitHub, and will provide guidance as the I2S code is prepared for
+  merging. **
+  
+
+`i2s = I2S(id, mode, dataformat=I2S_DATAFORMAT_16B_EXTENDED,
+standard=I2S_STANDARD_PHILIPS, polarity=0,
+audiofreq=I2S_AUDIOFREQ_48K, clksrc=I2S_CLOCK_PLL, mclkout=0,
+pins)`
+
+`pins` is a tuple/list of BCK,WS,TX,RX pins in that order.  BCK, WS,
+and at least one of either TX or RX are required. If Both TX and RX
+are provided, the I2S port is initialized in duplex mode, otherwise it
+initilizes as simplex in the direction specified by the provided pin.
+
+### Methods
+
+All write and read methods for I2S will utilize DMA and be
+non-blocking when IRQ's are enabled.
+
+Buffer oriented:
+
+- `i2s.write(buf)` NOHEAP
+- `i2s.read(buf)` ??
+- `i2s.write_readinto(write_buf, read_buf)`
+- `i2s.write_callback(func)`
+- `i2s.read_callback(func)`
+
+Stream oriented:
+
+- `i2s.stream_out(stream)`
+- `i2s.stream_in(stream)`
+- `i2s.pause()`
+- `i2s.resume()`
+- `i2s.stop()`
+
+### Constants
+- **for mode:** `I2S.MASTER`, `I2S.SLAVE`
+- **for standard:** `I2S.PHILIPS`, `I2S.MSB`, `I2S.LSB`,
+`I2S.PCM_SHORT`, `I2S.PCM_LONG`
+- **for clksrc:** `I2S.PLL`, `I2S.EXTERNAL`
+- **for dataformat:** default is 0 for 16bit extended; otherwise valid
+values are 16, 24, or 32 for these respective sample widths
+- **for audiofreq:** default is 48000 for 48kHz sample rate; otherwise
+44100, 88200, and 96000 are valid (TODO: provide a complete list of
+valid sample rates...)
+- **for mclkout:** Enable Master Clock output; 0 or 1, True or False
+
 ## The ADC class
 
 Need to decide on standard for return value (eg always 12-bits maximum value?). See discussion in https://github.com/micropython/micropython/pull/1130 for suggestion to always use 14- or 30-bit value (maximum MicroPython unsigned value which fits into 16- or 32-bit machine word).

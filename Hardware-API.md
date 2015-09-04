@@ -127,10 +127,8 @@ def pin_handler(pin):
 Do we really need 3 ways to set the value?
 
 - `pin.init(...)`  re init.
-- `pin.high()` NOHEAP; set high.
-- `pin.low()`  NOHEAP; set low.
-- `pin.value()` NOHEAP; get value.
-- `pin.value(x)` NOHEAP; set value.
+- `pin.value()` NOHEAP; get value (returns 1 or 0)
+- `pin.value(x)` NOHEAP; set value (value can be any valid Boolean expression)
 - `pin()` NOHEAP; fast method to get the value of the pin.
 - `pin(value)` NOHEAP; fast method to set the value of the pin.
 - `pin.toggle()` NOHEAP

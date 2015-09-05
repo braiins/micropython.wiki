@@ -60,6 +60,13 @@ Conventions are:
 
 In the method specs below, *NOHEAP* means the function cannot allocate on the heap.  For some ports this may be difficult if the function needs to return an integer value that does not fit in a small integer.  Don't know what to do about this.
 
+## OSError exceptions regarding periherals
+
+- In case the peripheral is already in use(e.g. calling the constructor twice) ??
+- In case that the peripheral is not available (invalid id) ??
+- Operations on non-initialized peripherals ??
+- Should we de-init the peripheral when its object is freed by the gc ??
+
 # New hardware module
 
 The classes to control the peripherals of the board will reside in a new module called `hardware`, therefore, by doing:

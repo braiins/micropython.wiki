@@ -52,8 +52,6 @@ Conventions are:
 
 - If a periph is constructed just using its id then it is not (re-)initialised.  This allows to reference existing periphs without changing them.
 
-- When trying to construct a peripheral that is already in use, an `OSError` with `EBUSY` code must be raised. A peripheral must be deinit before it can be constructed again. `Pins` and `IRQs` are the exception here because they don't support the `.deinit()` method.
-
 - If a peripheral is in the non-initialized state, any operation on it except for `.init()` shall raise `OSError` with `EBUSY` code.
 
 - When connecting a periph to some pins, one uses the `pins=` keyword in the constructor/init function.  This is a tuple/list of pins, where each pin can be an integer, string or `Pin` instance.
@@ -62,7 +60,6 @@ In the method specs below, *NOHEAP* means the function cannot allocate on the he
 
 ## OSError exceptions regarding periherals
 
-- In case the peripheral is already in use(e.g. calling the constructor twice) ??
 - In case that the peripheral is not available (invalid id) ??
 - Operations on non-initialized peripherals ??
 - Should we de-init the peripheral when its object is freed by the gc ??
@@ -164,6 +161,7 @@ Do we really need 3 ways to set the value?
 Methods:
 
 - `uart.init(...)`
+- `uart.any()` return the number of characters available for reading.
 - `uart.read([nbytes])`
 - `uart.readinto(buf[, nbytes])` NOHEAP
 - `uart.readall()`
@@ -175,7 +173,7 @@ Methods:
 
 `i2c = I2C(id, mode, *, baudrate, addr, pins)`
 
-`pins` is a tuple/list of SDA,SCL pins in that order (or should it be SCL,SDA to be consistent with the clock first for SPI?).
+`pins` is a tuple/list of SDA,SCL pins in that order (or should it be SCL, SDA to be consistent with the clock first for SPI?).
 
 Master mode transfers:
 

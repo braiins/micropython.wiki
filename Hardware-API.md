@@ -175,6 +175,10 @@ Methods:
 
 `pins` is a tuple/list of SDA,SCL pins in that order (or should it be SCL, SDA to be consistent with the clock first for SPI?).
 
+Master mode:
+
+- `i2c.scan()` search for devices present on the bus.
+
 Master mode transfers:
 
 - `i2c.readfrom(addr, nbytes)`

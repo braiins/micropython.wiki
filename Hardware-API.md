@@ -273,10 +273,10 @@ Constructor:
 Methods:
 
 - `adc.init(...)` re-init
-- `apin = adc.pin(pin)` make an analog pin (will choose the correct channel for the pin).
-- `apin = adc.channel(channel_num, *, pin=...)` make an analog pin from a channel and optionally specify a pin.
-- `apin.read()` NOHEAP? depends what the return value is, probably should be integer.
-- `apin.readtimed(buf, timer)` do we really need this?? this can be easily done via interrupts (and it's what people should do, instead of blocking until all samples are read).
+- `apin = adc.channel(channel_num, *, pin=...)` make an analog pin from a channel and optionally specify a pin. If only the pin is given, the right channel for that pin will be selected.
+- `apin.value()` NOHEAP? depends what the return value is, probably should be integer.
+- `apin()` fast method to read the value of the pin.
+- `apin.readtimed(buf, timer)`
 
 ## The Timer class
 

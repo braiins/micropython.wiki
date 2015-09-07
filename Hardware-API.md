@@ -62,7 +62,6 @@ In the method specs below, *NOHEAP* means the function cannot allocate on the he
 
 - In case that the peripheral is not available (invalid id) ??
 - Operations on non-initialized peripherals ??
-- Should we de-init the peripheral when its object is freed by the gc ??
 
 # New hardware module
 

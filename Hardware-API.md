@@ -186,7 +186,7 @@ Master mode transfers:
 
 Master mode mem transfers:
 
-- `i2c.readfrom_mem(addr, memaddr, nbytes, memaddr, *, addrsize=8)`
+- `i2c.readfrom_mem(addr, memaddr, nbytes, *, addrsize=8)`
 - `i2c.readfrom_mem_into(addr, memaddr, buf, *, addrsize=8)` NOHEAP
 - `i2c.writeto_mem(addr, memaddr, buf, *, addrsize=8)` NOHEAP
 

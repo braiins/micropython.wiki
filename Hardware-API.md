@@ -50,7 +50,7 @@ Conventions are:
 
 - All periphs provide a constructor, `.init()` and `.deinit()`. The `Pin` and the `IRQ` class are the exception here, `Pin` doesn't provide `.deinit()` because a single pin cannot be completely de-initalized, and also because of the dynamic nature of pins which can be used as GPIO and also by other peripherals.
 
-- If a periph is constructed just using its id then it is not (re-)initialised.  This allows to reference existing periphs without changing them.
+- Peripherals should provide default values for all the initialization arguments, this way when calling `.init()` with no params, or the constructor with only the peripheral id (or no id at all, then the default one is used), it will be initialized with the default configuration.
 
 - If a peripheral is in the non-initialized state, any operation on it except for `.init()` shall raise `OSError` with `EBUSY` code.
 

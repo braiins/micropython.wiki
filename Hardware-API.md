@@ -276,7 +276,7 @@ Constructor:
 Methods:
 
 - `adc.init(...)` re-init
-- `apin = adc.channel(channel_num, *, pin=...)` make an analog pin from a channel and optionally specify a pin. If only the pin is given, the right channel for that pin will be selected.
+- `apin = adc.channel(id, *, pin=...)` make an analog pin from a channel and optionally specify a pin. If only the pin is given, the right channel for that pin will be selected.
 - `apin.value()` NOHEAP? depends what the return value is, probably should be integer.
 - `apin()` fast method to read the value of the pin.
 - `apin.readtimed(buf, timer)`

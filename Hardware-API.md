@@ -301,14 +301,15 @@ There will probably also need to be timer channels, which can be attached to pin
 
 Constructor:
 
-`rtc = RTC(id, [time_ms])` create an RTC instance and optionally set the current time. `time_ms` is an integer which represents the current time in milliseconds since Jan 1, 2000.
+`rtc = RTC(id, (year, month, day, hour=0, minute=0, second=0, microsecond=0, tzinfo=None))` create an RTC object instance and set the current time.
 
 Methods:
 
-- `rtc.init(time_ms)` re-init
-- `rtc.time()` returns the current time in milliseconds, since Jan 1, 2000.
-- `rtc.alarm(alarm_id, [time_ms or time_tuple], *, repeat=False)` gets or sets the RTC alarm. If the alarm has already expired the returned value will be 0. An alarm can be set both via passing an integer with the number of milliseconds or a time_tuple with a future time. If the time_tuple contains a past time, the alarm will expire immediately and also triggering any enabled IRQ. The same applies when passing a 0 or negative `time_ms` value. When called by passing only the `alarm_id` the remaining number of ms until the alarm expires is returned.
-- `rtc.calibration([cal_value])` get or set the RTC calibration value. Might not be supported by all platforms.
+- `rtc.init()` re-init
+- `rtc.now()` returns a `datetime` tuple with the current time and date.
+- `rtc.alarm(alarm_id, [time_ms or datetime_tuple], *, repeat=False)` sets the RTC alarm. If the alarm has already expired the returned value will be 0. An alarm can be set both via passing an integer with the number of milliseconds or a `datetime` tuple with a future time. If the `datetime` tuple contains a past time, the alarm will expire immediately triggering any enabled IRQ. The same applies when passing a 0 or negative `time_ms` value.
+- `rtc.alarm_left()` get the number of milliseconds left before the alarm expires. Returns 0 if the alarm is already expired.
+- `rtc.calibration([cal_value])` get or set the RTC calibration value. Platform dependent.
 - `rtc.irq(*, handler, priority, wake)` calls the handler function once the alarm expires. See the IRQ section for details.
 
 ## The WDT class

@@ -301,7 +301,7 @@ There will probably also need to be timer channels, which can be attached to pin
 
 Constructor:
 
-`rtc = RTC(id, (year, month, day, hour=0, minute=0, second=0, microsecond=0, tzinfo=None))` create an RTC object instance and set the current time.
+`rtc = RTC(id=0, datetime=(year, month, day, hour=0, minute=0, second=0, microsecond=0, tzinfo=None))` create an RTC object instance and set the current time.
 
 Methods:
 

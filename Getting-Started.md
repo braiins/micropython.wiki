@@ -155,16 +155,17 @@ On a Ubuntu 12.04LTS this worked
 If needed to remove 
 > sudo apt-get remove gcc-arm-none-eabi
 
-Assuming the micropython has been installed in directory
-> cd  stmhal
+For teensy script add-memzip.sh need
+> sudo apt-get install realpath
+
+Assuming micropython has been installed via git in current directory
+> cd  git\micropython\stmhal
 
 > make
 
 (completes but didn't test)
 
 > cd ../teensy
-
-> sudo apt-get install realpath
 
 > make
 

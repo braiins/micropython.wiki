@@ -335,7 +335,7 @@ The WLAN class belongs to the network module.
 
 Constructor:
 
-`wlan = WLAN(id, mode=WLAN.STA, *, ssid='wlan', auth=None, channel=1, bus=None, pins=None)`
+`wlan = WLAN(id, mode=WLAN.STA, *, ssid='wlan', auth=None, channel=1, pins=None)`
 
 Methods:
 

@@ -1,3 +1,10 @@
+* [MicroPython on the BBC micro:bit](http://ntoll.org/article/story-micropython-on-microbit)
+
+## Kickstarter
+
+* https://www.kickstarter.com/projects/765344573/limifrog-ultra-compact-prototyping-for-iot-and-muc/description
+
+
 ## Articles In The Media
 
 * [Using Micro Python for real-time software development](http://www.edn.com/electronics-blogs/embedded-basics/4440447/Using-Micro-Python-for-real-time-software-development) (EDN Network)

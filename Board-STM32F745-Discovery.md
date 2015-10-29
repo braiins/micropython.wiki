@@ -18,9 +18,14 @@ Cortex M7 STM32F746G
 * Integrated ST-LINK/V2-1
 
 ###Status###
-* Initial support has been implemented. User switch, LED, and HW UART REPL are working.
-* USB Serial not working yet
-* Flash file system not working yet
+* I think that this board now has as much support as the pyboard.
+* Things which are not working (or haven't been tested):
+  * SDRAM (16 Mbytes - 8 Mbytes accessible)
+  * QSPI Flash memory (16 MBytes)
+  * LCD
+  * camera interface
+  * audio stuff
+  * ethernet
 * Use BOARD=STM32F7DISC to build micropython
 
 ###Powering the Board###

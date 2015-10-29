@@ -23,6 +23,7 @@ Cortex M7 STM32F746G
   * SDRAM (16 Mbytes - 8 Mbytes accessible)
   * QSPI Flash memory (16 MBytes)
   * LCD
+  * touch interface
   * camera interface
   * audio stuff
   * ethernet

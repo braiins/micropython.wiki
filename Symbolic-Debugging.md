@@ -24,7 +24,9 @@ Nucleo-F401RE CN4----PYBV10
 
 I used a 0.1" connector that I had lying around and wire-wrap to link the Nucleo-F401RE CN4 connector to wires soldered to the pyboard. (The Nucleo-F401RE was a could be interesting purchase 1yr ago) **Note:** I anchored the wires when soldering to the pyboard so that the stress of moving the boards didn't wiggle the wire. The wire is at its most vulnerable point where it is soldered to the board.
 
-{picture of board}
+![Wiring of ST-Link to PYBV10](https://drive.google.com/file/d/0B6fVhttwRUumejBuRnFNSm5NSXc/view?usp=sharing)
+or 
+[Wiring of ST-Link to PYBV10](https://drive.google.com/file/d/0B6fVhttwRUumejBuRnFNSm5NSXc/view?pli=1)
 
 ##symbolic debugging 
 Symbolic debugging is useful for checking out the interface to hardware - single stepping through each line of code, and looking at the registers/variables. Symbolic debugging often relies on a toolchain that can be difficult to get right - so often its more pain to setup and debug the debugger than it is to use other methods. 
@@ -39,7 +41,9 @@ TN0072 -Software toolchains and STM32 features
 This is an Eclipse Lunar based toolchain for both Linux and Windows. 
 I've used it to take a STM32cubeMX example and customize it for the pyboard. As of writing (2015Nov) it doesn't accept the stmhal/build-PYBV10/firmware.ELF.  
 
-Download/install the " System Workbench for STM32" - http://www.openstm32.org/System+Workbench+for+STM32
+Download/install the " [System Workbench for STM32](http://www.openstm32.org/System+Workbench+for+STM32)" - 
 
+###ST-Link Upload
+The ST-Link can also be used to upload to the board - [Building ST-Flash](https://github.com/micropython/micropython/wiki/Building-st-flash)
 
 

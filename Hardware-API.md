@@ -54,7 +54,7 @@ You make objects corresponding to physical entities in the MCU (eg Pin, UART, Ti
 
 Conventions are:
 
-- Selection of a peripheral/entity is done by an id.  A port must allow to specify ids by a sequential integer starting at 0 and going to MAX (MAX is a constant defined in the periph class).  Ports can optionally allow to specify periphs by a string (this allows to write portable code across boards that provide similar periphs, specify by MCU name, etc).
+- Selection of a peripheral/entity is done by an id.  A port must allow to specify ids by a sequential integer starting at 0 and going to MAX (MAX is a constant defined in the periph class).  Ports can optionally allow to specify periphs by a string (this allows to write portable code across boards that provide similar periphs, specify by MCU name, etc). There can be also "virtual" peripherals, e.g. bitbanging I2C port, software timer, etc. These are recommended to have negative ids, with -1 being a default choice. If there're multiple types of the same virtual peripheral (e.g. OS software timers with different properties), further negative values can be given, and symbolic constants are recommended to be provided for them. But another implementation strategy for this case is to define separate classes for such cases, instead of overloading default Timer class - e.g. OSSlowTimer, OSFastTimer.
 
 - All periphs provide a constructor, `.init()` and `.deinit()`. The `Pin` and the `IRQ` class are the exception here, `Pin` doesn't provide `.deinit()` because a single pin cannot be completely de-initalized, and also because of the dynamic nature of pins which can be used as GPIO and also by other peripherals.
 

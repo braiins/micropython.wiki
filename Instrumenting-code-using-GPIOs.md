@@ -33,4 +33,4 @@ void USART6_IRQHandler(void) {
 
 ###Capture###
 Here's what a typical capture might look like. This was done using the above code and captured while receiving UART data at 1 Mbit/sec.
-![UART6 1 Mbit/sec capture](https://www.dropbox.com/s/2gnnh9o2rsis4bz/UART-1Mbit.png?dl=0)
+![UART6 1 Mbit/sec capture](https://goo.gl/photos/EcAnjAHQzwuVeMcU9)

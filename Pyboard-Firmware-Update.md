@@ -35,7 +35,7 @@ If desired, backup the original firmware (this doesn't work with dfu-util 0.5, b
 Previous releases of micropython are available from: http://micropython.org/download/ so performing a backup shouldn't be necessary.
 
 ```
-$ sudo dfu-util --alt 0 --upload pyboard-original.dfu -s:524288
+$ sudo dfu-util --alt 0 --upload pyboard-original.dat -s:524288
 (...)
 Starting upload: [#######] finished!
 ```
@@ -64,9 +64,22 @@ $ sudo dfu-util --alt 0 -D pybv10-2014-05-19-v1.0.1-24-g5cdff5f.dfu -d 0483
 
 After the the program finished, disconnect the pyboard from USB and remove the jumper between the DFU and the 3.3v ports.
 
-### dfu-programmer
+If you need to restore the original firmware, use the following command:
+```
+$ sudo dfu-util --alt 0 -D pyboard-original.dat -d 0483:df11 -s 0x8000000
+```
+This will restore everything, including the internal flash filesystem.
 
-Some other DFU programmer. TODO: Document.
+### pydfu
+
+There is an alternative DFU programmer that is written in pure Python.  It can be found here:
+https://github.com/micropython/micropython/blob/master/tools/pydfu.py .  It requires the PyUSB package.
+
+To use pydfu:
+```
+$ python pydfu.py -u <firmware.dfu>
+```
+This will copy the given firmware file to the pyboard.  pydfu is much faster than dfu-util.
 
 ### On Windows
 

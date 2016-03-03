@@ -6,6 +6,7 @@ Table of Contents
     * [Micropython on Linux/Mac/Windows](#micropython-on-linuxmacwindows)
   * [General info](#general-info)
   * [Development](#development)
+  * [Table of Contents](#table-of-contents)
   * [Porting Notes](#porting-notes)
     * [mpconfigport.h](#mpconfigporth)
       * [Define port specific access to Micropython VM state](#define-port-specific-access-to-micropython-vm-state)
@@ -29,6 +30,8 @@ Table of Contents
   * [Strings, QStrings](#strings-qstrings)
     * [C-strings](#c-strings)
     * [Q-string Runtime creation](#q-string-runtime-creation)
+  * [Public Data Structures](#public-data-structures)
+    * [mp_map - key-value map](#mp_map---key-value-map)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 

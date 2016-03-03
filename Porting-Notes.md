@@ -1,3 +1,37 @@
+Table of Contents
+=================
+
+  * [Getting Started](#getting-started)
+    * [Python Boards and MCUs](#python-boards-and-mcus)
+    * [Micropython on Linux/Mac/Windows](#micropython-on-linuxmacwindows)
+  * [General info](#general-info)
+  * [Development](#development)
+  * [Porting Notes](#porting-notes)
+    * [mpconfigport.h](#mpconfigporth)
+      * [Define port specific access to Micropython VM state](#define-port-specific-access-to-micropython-vm-state)
+      * [Root pointers](#root-pointers)
+      * [MP_PLAT_PRINT_STRN](#mp_plat_print_strn)
+      * [MICROPY_MAKE_POINTER_CALLABLE](#micropy_make_pointer_callable)
+      * [MP_SSIZE_MAX](#mp_ssize_max)
+      * [UINT_FMT/INT_FMT](#uint_fmtint_fmt)
+      * [alloca()](#alloca)
+  * [Internals - specific details useful for implementing new built-in modules and types](#internals---specific-details-useful-for-implementing-new-built-in-modules-and-types)
+    * [mp_obj_t](#mp_obj_t)
+    * [mp_obj_str_get_str](#mp_obj_str_get_str)
+    * [Integer handling functions](#integer-handling-functions)
+  * [Implementing a built-in module/type](#implementing-a-built-in-moduletype)
+    * [Instance methods stmhal/uart.c ](#instance-methods-stmhaluartc)
+    * [Module registration stmhal/modpyb.c ](#module-registration-stmhalmodpybc)
+  * [Memory Management and Garbage Collection](#memory-management-and-garbage-collection)
+    * [m_new0() ](#m_new0)
+    * [m_malloc0() ](#m_malloc0)
+    * [gc_alloc() Method](#gc_alloc-method)
+  * [Strings, QStrings](#strings-qstrings)
+    * [C-strings](#c-strings)
+    * [Q-string Runtime creation](#q-string-runtime-creation)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
+
 # Porting Notes
 
 This documentation is a collection of notes resulting from steps when porting Micropython to a generic RTOS environment.

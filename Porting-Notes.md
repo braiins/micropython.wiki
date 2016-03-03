@@ -178,8 +178,20 @@ If it fails to find sufficient amount of free memory and GC autocollection is en
 
 # Strings, QStrings
 
-## ```qstr_str()```
-Provides C-string representation of a qstring
+## C-strings
+- ```qstr_str()``` - provides C-string representation of a qstring
 
-## ```mp_obj_get_type_str()```
-Provides C-string of a typeWelcome to the micropython wiki!
+- ```mp_obj_get_type_str()``` provides C-string that represents the type name
+
+## Q-string Runtime creation
+
+Runtime creation of qstr objects from C-strings is provided by
+```qstr_from_str{n}()``` functions. Such a string is further managed by the internal qstring pool.
+
+An object representation of the qstring (```mp_obj_t```) is provided by ```MP_OBJ_NEW_QSTR()``` macro.
+
+Example of creating a q-string and getting its object representation: 
+
+```
+MP_OBJ_NEW_QSTR(qstr_from_str(c_string))
+```

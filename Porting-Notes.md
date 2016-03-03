@@ -229,3 +229,10 @@ Example of creating a q-string and getting its object representation:
 ```
 MP_OBJ_NEW_QSTR(qstr_from_str(c_string))
 ```
+# Public Data Structures
+## mp_map - key-value map 
+```mp_map``` is a standard data structure that provides key-value
+store using a simple hashing function. It has a very simple interface
+that provides the ```mp_map_lookup()```. This method allows
+adding/removing or just a simple lookup in the map based on the flags
+specified by [mp_map_lookup_kind_t](https://github.com/micropython/micropython/blob/master/py/obj.h#L359).

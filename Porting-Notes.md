@@ -1,12 +1,6 @@
 Table of Contents
 =================
 
-  * [Getting Started](#getting-started)
-    * [Python Boards and MCUs](#python-boards-and-mcus)
-    * [Micropython on Linux/Mac/Windows](#micropython-on-linuxmacwindows)
-  * [General info](#general-info)
-  * [Development](#development)
-  * [Table of Contents](#table-of-contents)
   * [Porting Notes](#porting-notes)
     * [mpconfigport.h](#mpconfigporth)
       * [Define port specific access to Micropython VM state](#define-port-specific-access-to-micropython-vm-state)

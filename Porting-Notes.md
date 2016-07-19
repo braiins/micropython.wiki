@@ -226,6 +226,13 @@ Example of creating a q-string and getting its object representation:
 ```
 MP_OBJ_NEW_QSTR(qstr_from_str(c_string))
 ```
+
+## MP_OBJ_QSTR_VALUE
+This macro converts an mp_obj_t to qstring - assuming that such an
+object is a **qstring**. Therefore, the code using this macro, has to
+be sure or explicitely check for the ```mp_obj_t`` type being qstring
+(```MP_OBJ_IS_STR()```).
+
 # Public Data Structures
 ## mp_map - key-value map 
 ```mp_map``` is a standard data structure that provides key-value
